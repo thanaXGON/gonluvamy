@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Heart Clean Flow</title>
+<style>
+  body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+  }
+
+  .text {
+    position: absolute;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<script>
+const TEXT = "gon love amy ";
+const COUNT = 140;     // 🔥 ลดจาก 260 → โล่งขึ้น
+const GAP = 0.2;      // 🔥 เพิ่มระยะห่าง
+const BASE_SPEED = 0.015;   // เดิม 0.04 → ช้าลงแบบพอดี
+const SCALE = 12;
+
+const elements = [];
+
+for (let i = 0; i < COUNT; i++) {
+  const el = document.createElement("div");
+  el.className = "text";
+
+  // 🔥 ใส่ข้อความแค่บางจุด (ลดความรก)
+  el.innerText = (i % 2 === 0) ? TEXT : "";
+
+  document.body.appendChild(el);
+  elements.push(el);
+}
+
+function heart(t) {
+  return {
+    x: 16 * Math.pow(Math.sin(t), 3),
+    y: -(13 * Math.cos(t)
+        - 5 * Math.cos(2*t)
+        - 2 * Math.cos(3*t)
+        - Math.cos(4*t))
+  };
+}
+
+function easeOutCubic(x) {
+  return 1 - Math.pow(1 - x, 3);
+}
+
+let time = 0;
+
+function animate() {
+  time += BASE_SPEED;
+
+  for (let i = 0; i < COUNT; i++) {
+
+    const progress = i / COUNT;
+
+   const speedFactor = 0.8 + easeOutCubic(progress) * 0.8;
+
+    // 🔥 เว้นระยะมากขึ้น
+    const t = time * speedFactor + i * GAP;
+
+    const p = heart(t);
+
+    const x = p.x * SCALE + window.innerWidth / 2;
+    const y = p.y * SCALE + window.innerHeight / 2;
+
+    const opacity = Math.pow(progress, 1.5);
+
+    const r = 255;
+    const g = Math.floor(80 + progress * 150);
+    const b = Math.floor(120 + progress * 135);
+
+    const glow = 8 + progress * 30;
+    const scale = 0.8 + progress * 0.8;
+
+    elements[i].style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    elements[i].style.opacity = opacity;
+    elements[i].style.color = `rgb(${r},${g},${b})`;
+
+    elements[i].style.textShadow = `
+      0 0 ${glow/2}px rgb(${r},${g},${b}),
+      0 0 ${glow}px rgb(${r},${g},${b})
+    `;
+  }
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>

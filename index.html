@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Quiz 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Kanit', sans-serif;
+  background: linear-gradient(135deg, #ffc0cb, #ffe4e1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+#start-screen, #game-screen, #end-screen {
+  max-width: 400px;
+  width: 100%;
+}
+
+h1, h2 { color: #ff4d6d; }
+
+button {
+  background: #ff8fa3;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 20px;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+button:hover { transform: scale(1.1); }
+
+#game-screen, #end-screen { display: none; }
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, 160px);
+  gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.choice {
+  background: white;
+  padding: 10px;
+  border-radius: 15px;
+  cursor: grab;
+}
+
+.choice img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+#drop-zone {
+  border: 3px dashed #ff8fa3;
+  padding: 40px;
+  border-radius: 20px;
+  margin-top: 20px;
+}
+
+.wrong {
+  border: 3px solid red !important;
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+.hidden {
+  display: none;
+}
+
+#letter-container {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ซองจดหมาย */
+.envelope {
+  width: 200px;
+  height: 130px;
+  background: #ff8fa3;
+  position: relative;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.5s;
+}
+
+/* ฝาซอง */
+.flap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ff6b81;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top;
+  transition: transform 0.6s;
+}
+
+/* กระดาษข้างใน */
+.letter {
+  position: absolute;
+  width: 90%;
+  height: 100%;
+  background: white;
+  top: 10px;
+  left: 5%;
+  border-radius: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+  transform: translateY(40px);
+  opacity: 0;
+  transition: 0.6s;
+}
+
+/* ตอนเปิด */
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+  transform: translateY(-20px);
+  opacity: 1;
+}
+#end-screen img {
+  width: 200px;
+  margin-top: 20px;
+  border-radius: 15px;
+}
+</style>
+</head>
+<body>
+
+<div id="start-screen">
+  <h1>💖 รู้ใจกอนแค่ไหน 💘</h1>
+  <p>ลองทายมาดูสิ~</p>
+  <button onclick="startGame()">เริ่มทาย 💕</button>
+</div>
+
+<div id="game-screen">
+  <h2 id="progress"></h2>
+  <h2 id="question"></h2>
+
+  <div class="choices" id="choices"></div>
+
+  <div id="drop-zone">วางคำตอบตรงนี้ 💌</div>
+</div>
+
+<div id="end-screen">
+  <h1>💖 เล่นจบแล้ววว 💕</h1>
+  <p>เก่งมากเลยยย 💘</p>
+  <p id="final-score"></p>
+
+<a href="letter.html">
+  <button> เปิด 💕</button>
+</a>
+  <br><br>
+  <button onclick="restartGame()">เล่นอีกครั้ง</button>
+  <!-- ซองจดหมาย -->
+  <div id="letter-container" class="hidden">
+    <div class="envelope" onclick="toggleOpen()">
+      <div class="flap"></div>
+      <div class="letter">
+        <p id="letter-text">
+          ถึงเอมี่ 💖<br><br>
+          ขอบคุณที่อยู่ด้วยกันนะ  
+          กอนรักเอมี่มาก ๆ เลย 🥺💕<br><br>
+          อยู่ด้วยกันไปนาน ๆ  💌
+          แล้วกอนก็ขอบคุณเอมี่มากๆ อยากให้เอมี่รักกอนแบบนี้ไปนานๆ
+          กอนขอโทษที่กอน แบบไม่ได้อยุ่ด้วยกับเอมี่แบบชีวิตจริง
+          บางเรื่องกอนอยากให้เอมี่ปรับให้กอน แต่กอนก็รุ้ว่าเอมี่
+          ทำเต็มที่ กอนรักเอมี่นะ กอนก็คิดไม่ออกจะพิมไรอีก แต่นั้นแหละ
+          ไว้โทรบอกกัน สงกรานต์ทำไรก็นึกถึงกอนด้วย ระวังตัวด้วย 
+          กอนขอโทษที่ชอบประชด พูดแรงใส่เอมี่ พูดทำไม่ดีใส่
+          แต่กอนก็รักเอมี่มากกก อยากครอบครองเอมี่แบบนี้ไปตลอด
+          ถ้าเอมี่เจอคนที่ดีกว่าให้เอมี่ หลับตาไปเลย อย่ามอง
+          แล้วที่กอนชอบขู่เอมี่ กอนไม่เคยอยากจะเลิกจริงๆเลย แต่กอนก็เป็นแบบนี้
+          กอนก็จะปรับ ไปคู่ๆกัน ถ้าเกิดเอมี่คิดจะเลิกอย่าลืมนะเสียหนึ่งล้าน 
+          ขอบคุณที่อยุ่รวมกันมา ห้าเดือน กอนอยากเจอเอมี่แล้ว รักอ้วนนะ 
+          อ้วนตุ้บของเค้า กอนดีใจกับเอมี่ทุกอย่่างเอมี่เก่งมาก ขอโทษที่กอนดูเฉยๆชาๆ
+          แต่จริงๆกอนรักเอมี่มากกก อยากให้เอมี่รักกอนด้วย กอนรักเอมี่ที่สุดในเซิฟ 
+          พอๆละๆ ไว้พูดตอนโทรกัน รักอ้วนตุ้บบบ
+          กอนรักเอมี่จริงๆนะ อย่าคิดว่ากอนไม่รัก โคตรรักกกกเลย 
+          หวังว่าเอมี่จะดีใจ เพราะนี้กอนทำไม่บอกอ้วนนน หรือ้วนรู้
+          กอนตั้งใจทำมากกกกก
+        </p>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+
+<script>
+let current = 0;
+let score = 0;
+
+// 🔥 แก้รูป + คำถามตรงนี้ (ใส่ URL รูปเองได้เลย)
+const questions = [
+   {
+    q: "วันเกิดกอนวันไหน",
+    choices: [
+      {img: "https://ภาษาอังกฤษออนไลน์.com/wp-content/uploads/2012/07/monday-1030x798.jpg"},
+      {img: "https://ภาษาอังกฤษออนไลน์.com/wp-content/uploads/2012/07/tuesday-1030x798.jpg"},
+      {img: "https://ภาษาอังกฤษออนไลน์.com/wp-content/uploads/2012/07/wednesday-1030x798.jpg"},
+      {img: "https://ภาษาอังกฤษออนไลน์.com/wp-content/uploads/2012/07/sunday-1030x798.jpg"}
+    ],
+    answer: "https://ภาษาอังกฤษออนไลน์.com/wp-content/uploads/2012/07/tuesday-1030x798.jpg"
+  },
+   {
+    q: "วันที่เกิดกอนวันไหน",
+    choices: [
+      {img: "https://media.istockphoto.com/id/1410316038/th/%E0%B9%80%E0%B8%A7%E0%B8%84%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B9%8C/%E0%B9%84%E0%B8%AD%E0%B8%84%E0%B8%AD%E0%B8%99%E0%B8%9B%E0%B8%8F%E0%B8%B4%E0%B8%97%E0%B8%B4%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88-17-%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9B%E0%B8%B5-%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%AD%E0%B8%9A%E0%B9%80%E0%B8%A7%E0%B8%81%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%9A%E0%B8%87%E0%B9%88%E0%B8%B2%E0%B8%A2.jpg?s=612x612&w=0&k=20&c=61nLlDyqYJYaTOvp7TR0eR2UfORFpVbfG8J37kp_vb8="},
+      {img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsWeRkSpZoU90c5Gs5mfoax_AhtKBpXW0eXw&s"},
+      {img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQ5ggt7lJYTZRp72RVp1V2r_JSBOTYK0lVpw&s"},
+      {img: "https://img.freepik.com/premium-vector/black-number-1_955738-4995.jpg"}
+    ],
+    answer: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQ5ggt7lJYTZRp72RVp1V2r_JSBOTYK0lVpw&s"
+  },
+  {
+    q: "เดือนเกิดกอนวันไหน",
+    choices: [
+      {img: "https://ภาษาอังกฤษออนไลน์.com/wp-content/uploads/2012/12/october-1030x798.jpg"},
+      {img: "https://ภาษาอังกฤษออนไลน์.com/wp-content/uploads/2012/12/august-1030x798.jpg"},
+      {img: "data:image/png;base64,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"},
+      {img: "https://ภาษาอังกฤษออนไลน์.com/wp-content/uploads/2012/12/july-1030x798.jpg"}
+    ],
+    answer: "data:image/png;base64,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"
+  },
+  {
+    q: "เมนูอาหารที่ชอบกิน?",
+    choices: [
+      {img: "https://img-global.cpcdn.com/recipes/725b05b137e5b4c3/1200x630cq80/photo.jpg"},
+      {img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLXvqtAVlpj7XyXHEu0ukenfFFFcczyyCCbw&s"},
+      {img: "https://img.wongnai.com/p/1920x0/2018/05/12/a6f94b454e5a410686d92dbffb17e71c.jpg"},
+      {img: "https://i.ytimg.com/vi/6WwB2P0X7WU/sddefault.jpg"}
+    ],
+    answer: "https://img.wongnai.com/p/1920x0/2018/05/12/a6f94b454e5a410686d92dbffb17e71c.jpg"
+  },
+   {
+    q: "เมนูที่ชอบใน KFC?",
+    choices: [
+      {img: "https://img.wongnai.com/p/192x192/2021/01/05/a2c66f88bab941679356ca6b7c7d55a0.jpg"},
+      {img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAWNlOT0s-g50yKx9rhiPprfmfQVlMCev0AQ&s"},
+      {img: "https://arch.punpromotion.com/wp-content/uploads/2018/09/222.jpg"},
+      {img: "https://img.wongnai.com/p/256x256/2020/05/07/d494cd628cb845f29d3394dac7b326a9.jpg"}
+    ],
+    answer: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAWNlOT0s-g50yKx9rhiPprfmfQVlMCev0AQ&s"
+  },
+   {
+    q: "สี ที่ชอบ?",
+    choices: [
+      {img: "https://png.pngtree.com/thumb_back/fh260/background/20200821/pngtree-simple-dark-red-solid-color-wallpaper-image_396557.jpg"},
+      {img: "https://play-lh.googleusercontent.com/BWV1pfMlqDrAby4CBaW3nlWbiKwyvFL0q3SJYqttHoJ_S1aWbIwoeaBbIpuFPQcJxis=w526-h296-rw"},
+      {img: "https://www.myskinrecipes.com/shop/8752-home_default/fluorescent-purple-pigment.jpg"},
+      {img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWZ-XZddn2rWR6WmUH1Abso49QeeCRSYE3Ew&s"}
+    ],
+    answer: "https://www.myskinrecipes.com/shop/8752-home_default/fluorescent-purple-pigment.jpg"
+  },
+   {
+    q: "สัตว์เลี้ยงของกอนคือตัวไหน?",
+    choices: [
+      {img: "https://scontent.fbkk22-8.fna.fbcdn.net/v/t1.15752-9/659449154_1561015021661854_9214771330459281114_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=0024fc&_nc_ohc=q5HZy1GnHpcQ7kNvwEAYbGg&_nc_oc=AdqAJFXiKARbvcG4dxEOHG26qZoB5W3SnhKicXFljqRDCqycxUr3C0W6dXPd6EF0WuM&_nc_ad=z-m&_nc_cid=1483&_nc_zt=23&_nc_ht=scontent.fbkk22-8.fna&_nc_ss=7a32e&oh=03_Q7cD4wFkrX5u-F4uX-vUra-C6qbQd625DimSjO_rah9eS0LvQw&oe=69EF42FD"},
+      {img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcQenEeMu7NRgvn_JAYuwOg4rpfgkHt0_CQw&s"},
+      {img: "https://cdn.ennxo.com/uploads/products/640/fa0392b386494c228348e7074fd32f42.jpg"},
+      {img: "https://image.dogilike.com/shareimg/contentimg/2022/oum/%E0%B9%80%E0%B8%94%E0%B8%A5%E0%B8%B5%E0%B9%88/16032022%20%E0%B9%82%E0%B8%81%E0%B8%A5%E0%B9%80%E0%B8%94%E0%B9%89%E0%B8%99%E0%B8%AF%E0%B8%82%E0%B8%B5%E0%B9%89%E0%B8%AD%E0%B9%89%E0%B8%AD%E0%B8%99!%20%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B9%80%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%A1%E0%B8%B2%E0%B8%81%20%E0%B8%95%E0%B8%B2%E0%B8%A1%E0%B9%84%E0%B8%9B%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B8%97%E0%B8%B8%E0%B8%81%E0%B8%97%E0%B8%B5%E0%B9%88/S__8929294.jpg"}
+    ],
+    answer: "https://scontent.fbkk22-8.fna.fbcdn.net/v/t1.15752-9/659449154_1561015021661854_9214771330459281114_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=0024fc&_nc_ohc=q5HZy1GnHpcQ7kNvwEAYbGg&_nc_oc=AdqAJFXiKARbvcG4dxEOHG26qZoB5W3SnhKicXFljqRDCqycxUr3C0W6dXPd6EF0WuM&_nc_ad=z-m&_nc_cid=1483&_nc_zt=23&_nc_ht=scontent.fbkk22-8.fna&_nc_ss=7a32e&oh=03_Q7cD4wFkrX5u-F4uX-vUra-C6qbQd625DimSjO_rah9eS0LvQw&oe=69EF42FD"
+  },
+  {
+    q: "เกมแรกที่เล่นด้วยกัน?",
+    choices: [
+      {img: "https://static.thairath.co.th/media/dFQROr7oWzulq5Fa6rBstWAQ0C15bPVWu18DTTzU9VR9LxtGtO02E56kX1GR77jHxDl.jpg"},
+      {img: "https://upload.wikimedia.org/wikipedia/commons/f/fc/Valorant_logo_-_pink_color_version.svg"},
+      {img: "https://store-images.s-microsoft.com/image/apps.42664.14216416494490173.9772fa78-5a01-45ce-9b9e-6ec61a10f4e2.95fccfe4-c6b0-4bcb-8499-2a0b63cbfaee"},
+      {img: "https://dl.memuplay.com/new_market/img/com.plato.android.icon.2025-01-19-04-09-35.png"}
+    ],
+    answer: "https://static.thairath.co.th/media/dFQROr7oWzulq5Fa6rBstWAQ0C15bPVWu18DTTzU9VR9LxtGtO02E56kX1GR77jHxDl.jpg"
+  },
+   {
+    q: "เพลงแรกที่กอนส่งให้?",
+    choices: [
+      {img: "https://i.scdn.co/image/ab67616d00001e02687ed0f52df9d126a72b334d"},
+      {img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSo_4o8HIHkZA5yGyDbsCJ6Nsn_oK4PcfSWLA&s"},
+      {img: "https://i.ytimg.com/vi/zvx_9NfOSWg/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCiK1MEmq4LmKGO-KWtn1n6pc5kUQ"},
+      {img: "https://i.ytimg.com/vi/8IhHfFUmY3w/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAyPYVcExZ71aJOhhtkXca3U3D3zA "}
+    ],
+    answer: "https://i.ytimg.com/vi/zvx_9NfOSWg/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCiK1MEmq4LmKGO-KWtn1n6pc5kUQ"
+  },
+  {
+    q: "น้ำที่กอนชอบกิน?",
+    choices: [
+      {img: "https://img.freepik.com/premium-photo/iced-pink-milk-strawberry-shake-served-disposable-glass-isolated-grey-background-side-view-healthy-fresh-juice_689047-8254.jpg"},
+      {img: "https://media.istockphoto.com/id/2190128804/th/%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%96%E0%B9%88%E0%B8%B2%E0%B8%A2/%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%94%E0%B8%B7%E0%B9%88%E0%B8%A1-%E0%B8%99%E0%B8%A1%E0%B8%8A%E0%B8%B2%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B9%80%E0%B8%A2%E0%B9%87%E0%B8%99-%E0%B9%80%E0%B8%AA%E0%B8%B4%E0%B8%A3%E0%B9%8C%E0%B8%9F%E0%B8%9A%E0%B8%99%E0%B8%9E%E0%B8%B7%E0%B9%89%E0%B8%99%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B5%E0%B8%82%E0%B8%B2%E0%B8%A7%E0%B9%83%E0%B8%99%E0%B8%84%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%8B%E0%B9%87%E0%B8%9B%E0%B8%95%E0%B9%8C%E0%B9%81%E0%B8%A2%E0%B8%81.jpg?s=612x612&w=0&k=20&c=R29NLrfoS4rEzMHY3lLA56PaYtN4ziv_S2KEDzVap0o="},
+      {img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNLQRA0lkIcfPHuuKSLnltNLY4O9syAOZyiA&s"},
+      {img: "https://s359.kapook.com/pagebuilder/79c32820-a567-4cf0-a494-e297afdeabf5.jpg"}
+    ],
+    answer: "https://s359.kapook.com/pagebuilder/79c32820-a567-4cf0-a494-e297afdeabf5.jpg"
+  },
+   {
+    q: "เพลงไหนที่กอนชอบ?",
+    choices: [
+      {img: "https://i.ytimg.com/vi/mg344ucQt9E/maxresdefault.jpg"},
+      {img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsfQ82SrTUfHOUAKhQ9GzqfO0x1PG0BSejuQ&s"},
+      {img: "https://i.ytimg.com/vi/gmjIuBxb8us/sddefault.jpg"},
+      {img: "https://i.ytimg.com/vi/S-kQkdHTGeI/maxresdefault.jpg"}
+    ],
+    answer: "https://i.ytimg.com/vi/S-kQkdHTGeI/maxresdefault.jpg"
+  },
+   {
+    q: "หนังที่กอนชอบ?",
+    choices: [
+      {img: "https://shopee.co.th/blog/wp-content/uploads/2021/08/%E0%B8%A3%E0%B8%96%E0%B9%84%E0%B8%9F%E0%B8%9F%E0%B9%89%E0%B8%B2%E0%B8%A1%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%B0%E0%B9%80%E0%B8%98%E0%B8%AD-1.jpg"},
+      {img: "https://mushroomtravelpage.b-cdn.net/wp-content/uploads/2025/04/pic02-674x1024.jpg"},
+      {img: "https://s359.kapook.com/pagebuilder/770f3864-b978-45a2-94f9-885863a48daf.jpg"},
+      {img: "https://img.lazcdn.com/g/p/3452b792e1c8ab0b85152f8748e77f6b.jpg_720x720q80.jpg"}
+    ],
+    answer: "https://img.lazcdn.com/g/p/3452b792e1c8ab0b85152f8748e77f6b.jpg_720x720q80.jpg"
+  },
+    {
+    q: "ปากกาที่กอนทำมีชื่อเอมี่กี่แท่ง?",
+    choices: [
+      {img: "https://png.pngtree.com/png-vector/20221024/ourmid/pngtree-a-vector-isolated-on-white-background-of-polka-dots-in-white-on-pastel-pink-number-4-vector-png-image_23080270.png"},
+      {img: "https://png.pngtree.com/png-clipart/20230806/original/pngtree-a-vector-illustration-of-white-polka-dots-on-pastel-pink-number-one-isolated-on-a-white-background-vector-picture-image_9916772.png"},
+      {img: "https://st3.depositphotos.com/1172692/13750/v/450/depositphotos_137505652-stock-illustration-number-2-with-white-polka.jpg"},
+      {img: "https://png.pngtree.com/png-clipart/20230806/original/pngtree-isolated-vector-of-pastel-pink-background-with-white-polka-dots-displaying-the-number-3-vector-picture-image_9916774.png"}
+    ],
+    answer: "https://st3.depositphotos.com/1172692/13750/v/450/depositphotos_137505652-stock-illustration-number-2-with-white-polka.jpg"
+  },
+     {
+    q: "ภาษารักของกอนคือ?",
+    choices: [
+      {img: "https://thematter.co/wp-content/uploads/2025/04/cropped-showing_affection-fb.png"},
+      {img: "https://www.paired.com/_next/image?url=https%3A%2F%2Fus-east-1.graphassets.com%2FA4UbRK1ALRySl8EZZ2SXyz%2FPTgMw8VJTWcPEf6bKAr4&w=2560&q=75"},
+      {img: "https://www.thewarcry.org/content/uploads/2023/10/8765gvk0987654.png"},
+      {img: "https://cdn.shopify.com/s/files/1/0274/8042/4471/files/4_64764611-0a76-4f0c-9310-54c6b3065fba_480x480.png?v=1643951299"}
+    ],
+    answer: "https://thematter.co/wp-content/uploads/2025/04/cropped-showing_affection-fb.png"
+  },
+      {
+    q: "นิทานที่กอนเล่าให้เอมี่ฟัง?",
+    choices: [
+      {img: "https://nitannambun.com/wp-content/uploads/2023/09/i-like-you-as-you-are-story.jpg.jpg"},
+      {img: "https://nitannambun.com/wp-content/uploads/2025/07/e0b8abe0b8a1e0b8b9e0b988e0b89ae0b989e0b8b2e0b899-e0b981e0b8abe0b988e0b887e0b898e0b8a3e0b8a3e0b8a1-43.png"},
+      {img: "https://nitannambun.com/wp-content/uploads/2023/08/gurubuju-hug-unicorn-bedtime-story-nambun.jpg.jpg"},
+      {img: "https://nitannambun.com/wp-content/uploads/2023/08/rabbit-love-story-cover.jpg.jpg"}
+    ],
+    answer: "https://nitannambun.com/wp-content/uploads/2023/08/gurubuju-hug-unicorn-bedtime-story-nambun.jpg.jpg"
+  },
+   {
+    q: "คบกันกี่เดือน?",
+    choices: [
+      {img: "https://png.pngtree.com/recommend-works/png-clipart/20260101/ourmid/pngtree-cute-white-number-4-decoration-png-image_18399380.webp"},
+      {img: "https://png.pngtree.com/recommend-works/png-clipart/20260101/ourmid/pngtree-cute-white-number-5-for-decoration-png-image_18399381.webp"},
+      {img: "https://png.pngtree.com/recommend-works/png-clipart/20260101/ourmid/pngtree-cute-white-number-6-for-decoration-png-image_18399384.webp"},
+      {img: "https://png.pngtree.com/recommend-works/png-clipart/20260101/ourmid/pngtree-cute-white-number-7-for-decoration-png-image_18399385.webp"}
+    ],
+    answer: "https://png.pngtree.com/recommend-works/png-clipart/20260101/ourmid/pngtree-cute-white-number-5-for-decoration-png-image_18399381.webp"
+  },
+     {
+    q: "กอนตัดผมทรงอะไร?",
+    choices: [
+      {img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCEfove-fAXrK89etCiLJGGdWphGqeQh0-WQ&s"},
+      {img: "https://pbs.twimg.com/media/EaIPHsJUYAIkKll.jpg"},
+      {img: "https://png.pngtree.com/png-vector/20250825/ourmid/pngtree-skinhead-man-portrait-with-green-shirt-png-image_17107403.webp"},
+      {img: "https://png.pngtree.com/png-clipart/20210822/original/pngtree-japanese-anime-male-character-hairstyles-png-image_6649332.jpg"}
+    ],
+    answer: "https://pbs.twimg.com/media/EaIPHsJUYAIkKll.jpg"
+  },
+   {
+    q: "กอนรักเอมี่ไหม?",
+    choices: [
+      {img: "https://i.pinimg.com/736x/c3/b9/ca/c3b9cae574e095c98ac2532991ab2d95.jpg"},
+      {img: "https://i.pinimg.com/736x/9d/ac/c1/9dacc1e5bf790e2c6ec241aa8aadb0ae.jpg"},
+      {img: "https://i.pinimg.com/736x/03/d2/f2/03d2f2fb67e987294c099ac6c2b879bb.jpg"},
+      {img: "https://i.pinimg.com/736x/8f/7d/4e/8f7d4e39422ff6cf993c633d994fb288.jpg"}
+    ],
+    answer: "https://i.pinimg.com/736x/8f/7d/4e/8f7d4e39422ff6cf993c633d994fb288.jpg"
+  },
+  {
+    q: "วันครบรอบคือวันไหน?",
+    choices: [
+      {img: "https://i.pinimg.com/1200x/b9/c2/dc/b9c2dc4183bbc066f1b61aa261264013.jpg"},
+      {img: "https://img.freepik.com/premium-vector/christmas-calendar-25-der-december_395514-92.jpg"},
+      {img: "https://thumbs.dreamstime.com/b/flat-icon-calendar-th-august-isolated-gray-background-vector-illustration-calendar-th-august-135284452.jpg"},
+      {img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQl2jZfs4FOb0VgmqUkwO12C1lbiDT10vkiQ&s"}
+    ],
+    answer: "https://img.freepik.com/premium-vector/christmas-calendar-25-der-december_395514-92.jpg"
+  }
+];
+function startGame() {
+  document.getElementById("start-screen").style.display = "none";
+  document.getElementById("game-screen").style.display = "block";
+  loadQuestion();
+}
+
+function loadQuestion() {
+  const q = questions[current];
+  document.getElementById("question").innerText = q.q;
+  document.getElementById("progress").innerText = `ข้อ ${current+1} / ${questions.length}`;
+
+  const choicesDiv = document.getElementById("choices");
+  choicesDiv.innerHTML = "";
+
+  q.choices.forEach(choice => {
+    const div = document.createElement("div");
+    div.className = "choice";
+    div.draggable = true;
+
+    const img = document.createElement("img");
+    img.src = choice.img;
+
+    div.appendChild(img);
+
+    div.addEventListener("dragstart", e => {
+      e.dataTransfer.setData("text", choice.img);
+    });
+
+    choicesDiv.appendChild(div);
+  });
+}
+
+const dropZone = document.getElementById("drop-zone");
+
+dropZone.addEventListener("dragover", e => e.preventDefault());
+
+dropZone.addEventListener("drop", e => {
+  e.preventDefault();
+  const selected = e.dataTransfer.getData("text");
+  checkAnswer(selected);
+});
+
+function checkAnswer(choice) {
+  if (choice === questions[current].answer) {
+    score++; // ตอบถูก +1
+  } else {
+    dropZone.classList.add("wrong");
+    setTimeout(() => dropZone.classList.remove("wrong"), 500);
+  }
+
+  // ✅ ไปข้อถัดไปเสมอ
+  current++;
+
+  if (current < questions.length) {
+    loadQuestion();
+  } else {
+    showEnd();
+  }
+}
+function openLetter() {
+  document.getElementById("letter-container").classList.remove("hidden");
+}
+
+function toggleOpen() {
+  const env = document.querySelector(".envelope");
+  env.classList.toggle("open");
+}
+function showEnd() {
+  document.getElementById("game-screen").style.display = "none";
+  document.getElementById("end-screen").style.display = "block";
+
+  document.getElementById("final-score").innerText =
+    `ได้ ${score} / ${questions.length} คะแนน 💖`;
+}
+
+function restartGame() {
+  current = 0;
+  score = 0; // ✅ รีเซ็ตคะแนนด้วย
+
+  document.getElementById("end-screen").style.display = "none";
+  document.getElementById("start-screen").style.display = "block";
+}
+</script>
+
+
+</body>
+</html>
